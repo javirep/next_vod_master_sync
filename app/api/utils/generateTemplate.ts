@@ -414,11 +414,12 @@ const transformTerritory = (territories: string, from: string, to: string) => {
     return territories;
 }
 
-const transformTypeFn = (type: string, from: string, to: string, belongsToSeries: boolean = false) => {
+const transformTypeFn = (type: string, from: string, to: string, forceSeries: boolean = false) => {
+    // Movie, Series, Event
     if (to === 'Roku') {
-        if (type === 'Movies') return 'movie'
-        if (type === 'Television' || type === 'Podcast') return 'episode'
-        if (type === 'Sports') return 'episode'
+        if (forceSeries) return 'epsiode'
+        if (type === 'Movie' || type === 'Event') return 'movie'
+        if (type === 'Series' || type === 'Show') return 'episode'
     }
 
     if (to === 'Sling') {
@@ -434,16 +435,16 @@ const transformTypeFn = (type: string, from: string, to: string, belongsToSeries
     }
 
     if (to === 'frequencyFormat') {
-        if (type === 'Movies') return 'Movie'
-        if (type === 'Television' || type === 'Podcast') return 'Show'
+        if (type === 'Movie') return 'Movie'
+        if (type === 'Series' || type === 'Show') return 'Show'
         if (type === 'Sports') return 'Event'
         else return 'Event'
     }
 
     if (to === 'frequencyType') {
-        if (type === 'Movies') return 'Film'
-        if (type === 'Television' || type === 'Podcast') return 'Episode'
-        if (type === 'Sports') return 'Competitive Match'
+        if (type === 'Movie') return 'Film'
+        if (type === 'Series' || type === 'Show') return 'Episode'
+        if (type === 'Event') return 'Competitive Match'
     }
     if (to === 'plutoAvails') { 
         if (type === 'Movies') return 'Film'
